@@ -21,6 +21,7 @@ app_id = "cu.soklar.smsbridge"
 [tool.flet.app]
 path = "src"
 module = "main"
+include = ["cacert.pem"]
 
 [tool.flet.icons]
 android = "assets/icon.png"
