@@ -58,15 +58,21 @@ jobs:
           # Verificar que se copió
           ls -la src/certifi/
 
-      - name: Limpiar build anterior
+      - name: Limpieza profunda de build y caches
         run: |
+          # Eliminar carpeta build y dist
           rm -rf build/
+          rm -rf build/ dist/
+          # Eliminar cualquier carpeta __pycache__ dentro de src
+          find src -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
           
       - name: Compilar APK base con Flet
         env:
           FLET_CLI_SKIP_FLUTTER_DOCTOR: "true"
         run: |
-          flet build apk -v --arch arm64-v8a armeabi-v7a
+          flet build apk -v --arch arm64-v8a armeabi-v7a \
+            --no-compile-app \
+            --no-compile-packages
 
       - name: Extraer Python App y Site Packages del APK base
         run: |
